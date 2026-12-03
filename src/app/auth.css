@@ -1,0 +1,60 @@
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(360px, 470px) minmax(0, 1fr);
+  background: #101515;
+  color: #ecece4;
+}
+.auth-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 470px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 48px clamp(24px, 5vw, 64px);
+  background: #121918;
+  border-right: 1px solid #2d3633;
+}
+.auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 58px; font-family: Georgia, serif; font-size: 15px; letter-spacing: 2px; }
+.auth-brand small { display: block; margin-top: 4px; color: #929b94; font-family: var(--font-geist-sans), sans-serif; font-size: 8px; letter-spacing: 1.6px; }
+.auth-brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #749989; border-radius: 50%; color: #a7d8c2; font-size: 16px; letter-spacing: 0; }
+.auth-heading .eyebrow { margin-bottom: 11px; }
+.auth-heading h1 { margin: 0; font-family: Georgia, serif; font-size: 34px; font-weight: 400; line-height: 1.2; }
+.auth-heading > p { margin: 10px 0 25px; color: #929b94; font-size: 12px; line-height: 1.6; }
+.auth-mode { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #2d3633; }
+.auth-mode button { position: relative; min-height: 43px; border: 0; background: transparent; color: #929b94; font: inherit; font-size: 11px; cursor: pointer; }
+.auth-mode button.selected { color: #a7d8c2; }
+.auth-mode button.selected::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: #a7d8c2; content: ""; }
+.auth-form { display: grid; gap: 15px; margin-top: 20px; }
+.auth-form label { display: grid; gap: 7px; color: #c4ccc4; font-size: 10px; }
+.auth-form input { width: 100%; height: 43px; padding: 0 12px; border: 1px solid #3a4540; border-radius: 3px; background: #0e1412; color: #ecece4; font: inherit; font-size: 12px; }
+.auth-form input::placeholder { color: #68716c; }
+.auth-form input:focus { border-color: #a7d8c2; outline: 1px solid #a7d8c2; }
+.auth-submit { width: 100%; min-height: 44px; margin-top: 4px; }
+.auth-submit span { margin-left: auto; font-size: 17px; }
+.auth-submit:disabled { opacity: .65; cursor: progress; }
+.auth-error { margin: 0; padding: 10px 12px; border: 1px solid #80584b; border-radius: 3px; background: #29231e; color: #f0b09a; font-size: 11px; line-height: 1.5; }
+.auth-local-note { display: flex; gap: 10px; margin-top: 23px; padding: 13px; border: 1px solid #2d3633; background: #171d1c; color: #a7d8c2; }
+.auth-local-note > span { flex: 0 0 auto; font-size: 17px; }
+.auth-local-note p { margin: 0; color: #929b94; font-size: 9px; line-height: 1.65; }
+.auth-install { margin-top: 16px; text-align: center; }
+.auth-install button { padding: 7px 10px; border: 0; background: transparent; color: #a7d8c2; font: inherit; font-size: 10px; cursor: pointer; }
+.auth-install button span { margin-right: 6px; font-size: 16px; }
+.auth-install p { margin: 6px 0 0; color: #aeb8af; font-size: 10px; line-height: 1.55; }
+.auth-scene { position: relative; display: flex; align-items: flex-end; min-height: 100dvh; padding: 36px clamp(28px, 6vw, 88px); overflow: hidden; background: linear-gradient(0deg, #0b1110 0%, #0b1110aa 25%, #0b111033 72%), linear-gradient(105deg, #17241f, #283c34 45%, #473b34); }
+.auth-scene::before { position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85") center / cover; content: ""; opacity: .46; mix-blend-mode: screen; }
+.auth-scene::after { position: absolute; inset: 0; background: linear-gradient(90deg, #10151555, transparent 75%); content: ""; }
+.auth-scene-label, .auth-scene-copy { position: relative; z-index: 1; }
+.auth-scene-label { position: absolute; top: 35px; right: 38px; left: 38px; display: flex; justify-content: space-between; gap: 14px; color: #e0e5df; font-size: 8px; letter-spacing: 1.2px; text-shadow: 0 1px 5px #000; }
+.auth-scene-copy { max-width: 550px; }
+.auth-scene-copy > p { margin: 9px 0 0; font-family: Georgia, serif; font-size: clamp(24px, 3vw, 42px); line-height: 1.25; }
+@media (max-width: 760px) {
+  .auth-page { display: block; }
+  .auth-panel { min-height: 100dvh; max-width: none; padding: 30px clamp(20px, 7vw, 36px); border-right: 0; }
+  .auth-brand { margin-bottom: 42px; }
+  .auth-scene { display: none; }
+}

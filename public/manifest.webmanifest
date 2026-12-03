@@ -1,0 +1,20 @@
+{
+  "name": "EF - Memories",
+  "short_name": "EF Memories",
+  "description": "Universos narrativos persistentes.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101515",
+  "theme_color": "#101515",
+  "icons": [
+    {
+      "src": "/ef-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
