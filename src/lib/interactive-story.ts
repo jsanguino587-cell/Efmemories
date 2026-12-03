@@ -1,4 +1,6 @@
-import { DiceRoll } from "@dice-roller/rpg-dice-roller";
+function rollDie(sides: number): number {
+  return Math.floor(Math.random() * sides) + 1;
+}
 
 export type InteractiveChoiceKind = "story" | "investigation" | "check" | "combat";
 
@@ -230,14 +232,14 @@ export function emptyStoryPlayState(): StoryPlayState {
 }
 
 export function resolveAttributeCheck(score: number, difficulty: 8 | 12 | 16): CheckResult {
-  const die = new DiceRoll("1d20").total;
+  const die = rollDie(20);
   const modifier = Math.floor((Math.max(1, Math.min(10, score)) - 5) / 2);
   const total = die + modifier;
   return { die, modifier, total, difficulty, success: total >= difficulty };
 }
 
 export function rollDamage(): number {
-  return new DiceRoll("1d6").total;
+  return rollDie(6);
 }
 
 export function resolveCombatTurn(combat: CombatState, action: "attack" | "defend", strength: number): CombatState {
@@ -249,7 +251,7 @@ export function resolveCombatTurn(combat: CombatState, action: "attack" | "defen
   if (action === "attack") {
     const target = enemies.find((enemy) => enemy.hitPoints > 0);
     if (target) {
-      const attack = new DiceRoll("1d20").total + modifier;
+      const attack = rollDie(20) + modifier;
       if (attack >= target.defense) {
         const damage = rollDamage() + Math.max(0, modifier);
         target.hitPoints = Math.max(0, target.hitPoints - damage);
@@ -261,7 +263,7 @@ export function resolveCombatTurn(combat: CombatState, action: "attack" | "defen
   }
   if (enemies.some((enemy) => enemy.hitPoints > 0)) {
     const attacker = enemies.find((enemy) => enemy.hitPoints > 0)!;
-    const attack = new DiceRoll("1d20").total + (attacker.attackBonus ?? 2);
+    const attack = rollDie(20) + (attacker.attackBonus ?? 2);
     if (attack >= player.defense) {
       const rawDamage = rollDamage();
       const damage = action === "defend" || combat.defending ? Math.ceil(rawDamage / 2) : rawDamage;
